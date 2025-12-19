@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Confirmation</title>
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'booking/style.css' %}">
+</head>
+<body>
+  <header><h1>Booking Confirmed</h1></header>
+  <nav>
+    <a href="/">Home</a>
+    <a href="/doctors/">Doctors</a>
+    <a href="/appointments/">View Appointments</a>
+  </nav>
+  <div class="container">
+    <h2>Thank you, {{ name }}!</h2>
+    <p>Your appointment has been successfully booked.</p>
+  </div>
+</body>
+</html>

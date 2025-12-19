@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Doctors</title>
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'booking/style.css' %}">
+</head>
+<body>
+  <header><h1>Our Doctors</h1></header>
+  <nav>
+    <a href="/">Home</a>
+    <a href="/book/">Book Appointment</a>
+    <a href="/appointments/">View Appointments</a>
+  </nav>
+  <div class="container">
+    <h2>Available Doctors</h2>
+    <ul>
+      {% for doc in doctors %}
+        <li><strong>{{ doc.name }}</strong> — {{ doc.specialization }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+</body>
+</html>

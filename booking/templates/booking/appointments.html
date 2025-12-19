@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Appointments</title>
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'booking/style.css' %}">
+</head>
+<body>
+  <header><h1>Appointments</h1></header>
+  <nav>
+    <a href="/">Home</a>
+    <a href="/doctors/">Doctors</a>
+    <a href="/book/">Book Appointment</a>
+  </nav>
+  <div class="container">
+    <h2>All Appointments</h2>
+    <ul>
+      {% for appt in appointments %}
+        <li>
+          <strong>{{ appt.patient_name }}</strong> → {{ appt.doctor.name }}
+          on {{ appt.date }} at {{ appt.time }}
+          [Status: {{ appt.status }}]
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+</body>
+</html>
