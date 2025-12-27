@@ -6,17 +6,19 @@
   <link rel="stylesheet" href="{% static 'booking/style.css' %}">
 </head>
 <body>
-  <header><h1>Our Doctors</h1></header>
+  <header><h1>Available Doctors</h1></header>
   <nav>
     <a href="/">Home</a>
     <a href="/book/">Book Appointment</a>
     <a href="/appointments/">View Appointments</a>
   </nav>
   <div class="container">
-    <h2>Available Doctors</h2>
+    <h2>Our Doctors</h2>
     <ul>
       {% for doc in doctors %}
         <li><strong>{{ doc.name }}</strong> — {{ doc.specialization }}</li>
+      {% empty %}
+        <li>No doctors available yet. Please register a doctor.</li>
       {% endfor %}
     </ul>
   </div>

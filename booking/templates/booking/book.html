@@ -19,9 +19,9 @@
       <input type="text" name="name" required>
 
       <label>Select Doctor:</label>
-      <select name="doctor">
+      <select name="doctor" required>
         {% for doc in doctors %}
-          <option value="{{ doc.id }}">{{ doc.name }} - {{ doc.specialization }}</option>
+          <option value="{{ doc.id }}">{{ doc.name }} — {{ doc.specialization }}</option>
         {% endfor %}
       </select>
 

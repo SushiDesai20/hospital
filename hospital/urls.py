@@ -1,24 +1,29 @@
-"""
-URL configuration for hospital project.
-
-The `urlpatterns` list routes URLs to views. For more information please see:
-    https://docs.djangoproject.com/en/5.2/topics/http/urls/
-Examples:
-Function views
-    1. Add an import:  from my_app import views
-    2. Add a URL to urlpatterns:  path('', views.home, name='home')
-Class-based views
-    1. Add an import:  from other_app.views import Home
-    2. Add a URL to urlpatterns:  path('', Home.as_view(), name='home')
-Including another URLconf
-    1. Import the include() function: from django.urls import include, path
-    2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
-"""
-
 from django.contrib import admin
-from django.urls import path, include
+from django.contrib import admin
+from django.urls import path
+from booking import views
 
 urlpatterns = [
+    # Admin
     path('admin/', admin.site.urls),
-    path('', include('booking.urls')),
+
+    # Home
+    path('', views.home, name='home'),
+
+    # Doctor URLs
+    path('doctor-login/', views.doctor_login, name='doctor_login'),
+    path('doctor-register/', views.doctor_register, name='doctor_register'),
+    path('doctor-dashboard/', views.doctor_dashboard, name='doctor_dashboard'),
+    path('doctor-logout/', views.doctor_logout, name='doctor_logout'),
+
+    # Patient URLs
+    path('patient-login/', views.patient_login, name='patient_login'),
+    path('patient-signup/', views.patient_signup, name='patient_signup'),
+    path('patient-dashboard/', views.patient_dashboard, name='patient_dashboard'),
+    path('patient-logout/', views.patient_logout, name='patient_logout'),
+
+    # Booking / Appointments
+    path('book/', views.book, name='book'),
+    path('appointments/', views.appointments, name='appointments'),
+    path('doctors/', views.doctors, name='doctors'),
 ]

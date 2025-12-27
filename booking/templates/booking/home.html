@@ -1,22 +1,111 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>Home</title>
+  <title>Hospital Home</title>
   {% load static %}
   <link rel="stylesheet" href="{% static 'booking/style.css' %}">
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      background: linear-gradient(to right, #e0f7fa, #ffffff); /* soft healthcare gradient */
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background-color: #0288d1; /* hospital blue */
+      color: white;
+      padding: 25px;
+      text-align: center;
+      font-size: 26px;
+      letter-spacing: 1px;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 60px auto;
+      text-align: center;
+    }
+    h2 {
+      margin-bottom: 40px;
+      color: #333;
+      font-size: 28px;
+    }
+    .login-options {
+      display: flex;
+      justify-content: center;
+      gap: 50px;
+      flex-wrap: wrap;
+    }
+    .card {
+      background: white;
+      border-radius: 12px;
+      padding: 30px;
+      width: 280px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 25px rgba(0,0,0,0.2);
+    }
+    .icon {
+      font-size: 45px;
+      margin-bottom: 15px;
+      color: #0288d1;
+    }
+    .card h3 {
+      margin-top: 0;
+      color: #0288d1;
+      font-size: 22px;
+    }
+    .card p {
+      color: #555;
+      margin-bottom: 20px;
+      font-size: 15px;
+    }
+    .card a {
+      display: block;
+      margin: 10px auto;
+      padding: 12px 20px;
+      background-color: #0288d1;
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: bold;
+      transition: background-color 0.2s ease;
+    }
+    .card a:hover {
+      background-color: #01579b;
+    }
+  </style>
 </head>
 <body>
   <header>
-    <h1>Doctor–Patient Booking Website</h1>
+    🏥 Hospital Booking System
   </header>
-  <nav>
-    <a href="/doctors/">Doctors</a>
-    <a href="/book/">Book Appointment</a>
-    <a href="/appointments/">View Appointments</a>
-  </nav>
+
   <div class="container">
-    <h2>Welcome!</h2>
-    <p>Book your appointment with ease and manage your healthcare efficiently.</p>
+    <h2>Digital Health, Simplified</h2>
+    <div class="login-options">
+      
+      <!-- Doctor Section -->
+      <div class="card">
+        <div class="icon">👨‍⚕️</div>
+        <h3>Doctor</h3>
+        <p>Login to manage appointments and patients.</p>
+        <a href="/doctor-login/">Doctor Login</a>
+        <a href="/doctor-register/">Doctor Sign Up</a>
+      </div>
+
+      <!-- Patient Section -->
+      <div class="card">
+        <div class="icon">🧑‍🤝‍🧑</div>
+        <h3>Patient</h3>
+        <p>Sign up or login to book appointments.</p>
+        <a href="/patient-login/">Patient Login</a>
+        <a href="/patient-signup/">Patient Sign Up</a>
+      </div>
+
+    </div>
   </div>
 </body>
 </html>

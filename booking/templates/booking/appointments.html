@@ -21,6 +21,8 @@
           on {{ appt.date }} at {{ appt.time }}
           [Status: {{ appt.status }}]
         </li>
+      {% empty %}
+        <li>No appointments booked yet.</li>
       {% endfor %}
     </ul>
   </div>

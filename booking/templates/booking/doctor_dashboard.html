@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Doctor Dashboard</title>
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'booking/style.css' %}">
+</head>
+<body>
+  <header>
+    <h1>Welcome, Dr. {{ doctor.name }} ({{ doctor.specialization }})</h1>
+    <div style="text-align:right;">
+      <a href="/doctor-logout/">Logout</a>
+    </div>
+  </header>
+
+  <div class="container">
+    <h2>Your Appointments</h2>
+    <table border="1" cellpadding="10" cellspacing="0" width="100%">
+      <tr>
+        <th>Patient</th>
+        <th>Date</th>
+        <th>Time</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+      {% for appt in appointments %}
+      <tr>
+        <td>{{ appt.patient.name }}</td>
+        <td>{{ appt.date }}</td>
+        <td>{{ appt.time }}</td>
+        <td>{{ appt.status }}</td>
+        <td>
+          <form method="post" style="display:inline;">
+            {% csrf_token %}
+            <input type="hidden" name="appt_id" value="{{ appt.id }}">
+            <button type="submit" name="action" value="accept">Accept</button>
+            <button type="submit" name="action" value="reject">Reject</button>
+          </form>
+        </td>
+      </tr>
+      {% empty %}
+      <tr>
+        <td colspan="5">No appointments yet.</td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+</body>
+</html>
